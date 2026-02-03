@@ -1,21 +1,24 @@
-// Routes for product entity
 const express = require('express');
 const router = express.Router();
 const productController = require('../controllers/productController');
+const upload = require('../middleware/upload'); 
 
-// get all products
+// Get all Products
 router.get('/', productController.getAllProducts);
 
-// get a single product by id
+// Get Products by category (MUST BE BEFORE :id)
+router.get('/category/:categoryId', productController.getProductsByCategory);
+
+// Create a new Product
+router.post('/', upload.single('image'), productController.createProduct);
+
+// Get Product by ID
 router.get('/:id', productController.getProductById);
 
-// create a new product
-router.post('/', productController.createProduct);
+// Update Product by ID
+router.put('/:id', upload.single('image'), productController.updateProductById);
 
-// update an existing product by id
-router.put('/:id', productController.updateProductById);
-
-// delete a product by id
+// Delete Product by ID
 router.delete('/:id', productController.deleteProductById);
 
 module.exports = router;

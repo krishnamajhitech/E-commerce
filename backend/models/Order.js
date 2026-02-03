@@ -1,37 +1,45 @@
-// order model
 const mongoose = require("mongoose");
-const User = require("./User");
 
 const orderSchema = new mongoose.Schema(
   {
-    User: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
+    customer: {
+      name: { type: String, required: true },
+      email: { type: String, required: true },
+      phone: { type: String, required: true },
+      address: { type: String, required: true },
     },
-    products: [
+
+    items: [
       {
-        product: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "Product",
-          required: true,
-        },
-        qty: {
-          type: Number,
-          required: true,
-        },
+        productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+        title: String,
+        price: Number,
+        quantity: Number,
+        image: String,
       },
     ],
+
     totalAmount: {
       type: Number,
       required: true,
     },
-    status: {
+
+    paymentMethod: {
       type: String,
-      required: true,
+      default: "COD", // Khalti | eSewa | PayPal later
+    },
+
+    paymentStatus: {
+      type: String,
+      default: "pending", // pending | paid | failed
+    },
+
+    orderStatus: {
+      type: String,
+      default: "processing", // processing | shipped | delivered
     },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("Order", orderSchema);

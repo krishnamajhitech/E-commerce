@@ -1,21 +1,15 @@
-// category router
+// category routes
 const express = require('express');
 const router = express.Router();
-const categoryController = require('../controllers/categoryController');    
-
-// get all categories
+const categoryController = require('../controllers/categoryController');
+// Get all Categories
 router.get('/', categoryController.getAllCategories);
-
-// get a single category by id
-router.get('/:id', categoryController.getCategoryById);
-
-// create a new category
+// Create a new Category
 router.post('/', categoryController.createCategory);
-
-// update an existing category by id
+// Get Category by ID
+router.get('/:id', categoryController.getCategoryById);
+// Update Category by ID
 router.put('/:id', categoryController.updateCategoryById);
-
-// delete a category by id
+// Delete Category by ID
 router.delete('/:id', categoryController.deleteCategoryById);
-
 module.exports = router;
